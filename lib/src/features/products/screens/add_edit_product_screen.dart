@@ -85,7 +85,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
             children: <Widget>[
               ListTile(
                 leading: const Icon(Icons.photo_library),
-                title: const Text('Gallery'),
+                title: const Text('المعرض'),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.gallery);
@@ -93,7 +93,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.camera_alt),
-                title: const Text('Camera'),
+                title: const Text('الكاميرا'),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.camera);
@@ -140,7 +140,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          isEditing ? 'Edit Product' : 'Add Product',
+          isEditing ? 'تعديل المنتج' : 'إضافة منتج',
           style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
         ),
       ),
@@ -191,13 +191,13 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
               TextFormField(
                 controller: _nameController,
                 decoration: const InputDecoration(
-                  labelText: 'Product Name',
+                  labelText: 'اسم المنتج',
                   border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.shopping_bag_outlined),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter product name';
+                    return 'الرجاء إدخال اسم المنتج';
                   }
                   return null;
                 },
@@ -206,7 +206,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
               DropdownButtonFormField<String>(
                 initialValue: _selectedCategory,
                 decoration: const InputDecoration(
-                  labelText: 'Category',
+                  labelText: 'القسم',
                   border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.category_outlined),
                 ),
@@ -229,7 +229,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                     child: TextFormField(
                       controller: _priceController,
                       decoration: const InputDecoration(
-                        labelText: 'Price',
+                        labelText: 'السعر',
                         border: OutlineInputBorder(),
                         prefixIcon: Icon(Icons.attach_money),
                       ),
@@ -238,10 +238,10 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Enter price';
+                          return 'أدخل السعر';
                         }
                         if (double.tryParse(value) == null) {
-                          return 'Invalid price';
+                          return 'سعر غير صالح';
                         }
                         return null;
                       },
@@ -252,17 +252,17 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                     child: TextFormField(
                       controller: _quantityController,
                       decoration: const InputDecoration(
-                        labelText: 'Quantity',
+                        labelText: 'الكمية',
                         border: OutlineInputBorder(),
                         prefixIcon: Icon(Icons.inventory_2_outlined),
                       ),
                       keyboardType: TextInputType.number,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Enter qty';
+                          return 'أدخل الكمية';
                         }
                         if (int.tryParse(value) == null) {
-                          return 'Invalid qty';
+                          return 'كمية غير صالحة';
                         }
                         return null;
                       },
@@ -274,7 +274,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
               TextFormField(
                 controller: _brandController,
                 decoration: const InputDecoration(
-                  labelText: 'Brand',
+                  labelText: 'العلامة التجارية',
                   border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.branding_watermark_outlined),
                 ),
@@ -286,7 +286,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                     child: TextFormField(
                       controller: _colorController,
                       decoration: const InputDecoration(
-                        labelText: 'Color',
+                        labelText: 'اللون',
                         border: OutlineInputBorder(),
                         prefixIcon: Icon(Icons.color_lens_outlined),
                       ),
@@ -297,7 +297,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                     child: TextFormField(
                       controller: _sizeController,
                       decoration: const InputDecoration(
-                        labelText: 'Size',
+                        labelText: 'المقاس',
                         border: OutlineInputBorder(),
                         prefixIcon: Icon(Icons.format_size),
                       ),
@@ -317,7 +317,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                   ),
                 ),
                 child: Text(
-                  isEditing ? 'Update Product' : 'Add Product',
+                  isEditing ? 'تحديث المنتج' : 'إضافة منتج',
                   style: GoogleFonts.poppins(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

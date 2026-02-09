@@ -50,7 +50,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Text(
-                'Share via',
+                'مشاركة عبر',
                 style: GoogleFonts.poppins(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -59,14 +59,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.share),
-              title: const Text('Share Product Link'),
-              subtitle: const Text(
-                'Open system share options (WhatsApp, Instagram, etc.)',
-              ),
+              title: const Text('مشاركة رابط المنتج'),
+              subtitle: const Text('فتح خيارات المشاركة في النظام'),
               onTap: () {
                 Navigator.pop(context);
                 Share.share(
-                  'Check out ${_product.name} for \$${_product.price.toStringAsFixed(2)}! Available now.',
+                  'تفقد ${_product.name} بسعر \$${_product.price.toStringAsFixed(2)}! متاح الآن.',
                 );
               },
             ),
@@ -105,12 +103,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         showDialog(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: const Text('Review Submitted'),
-            content: const Text('Thank you for your feedback!'),
+            title: const Text('تم إرسال المراجعة'),
+            content: const Text('شكراً لملاحظاتك!'),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: const Text('OK'),
+                child: const Text('موافق'),
               ),
             ],
           ),
@@ -251,13 +249,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   const SizedBox(height: 24),
 
                   // Specifications
-                  _buildSpecificationRow(context, 'Brand', _product.brand),
-                  _buildSpecificationRow(context, 'Color', _product.color),
-                  _buildSpecificationRow(context, 'Size', _product.size),
                   _buildSpecificationRow(
                     context,
-                    'Quantity',
-                    '${_product.quantity} avaliable',
+                    'العلامة التجارية',
+                    _product.brand,
+                  ),
+                  _buildSpecificationRow(context, 'اللون', _product.color),
+                  _buildSpecificationRow(context, 'المقاس', _product.size),
+                  _buildSpecificationRow(
+                    context,
+                    'الكمية',
+                    '${_product.quantity} متاح',
                   ),
 
                   const SizedBox(height: 32),
@@ -269,7 +271,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Reviews',
+                        'المراجعات',
                         style: theme.textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -288,7 +290,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            'Write a Review',
+                            'أضف مراجعة',
                             style: TextStyle(
                               color: theme.colorScheme.primary,
                               fontWeight: FontWeight.bold,

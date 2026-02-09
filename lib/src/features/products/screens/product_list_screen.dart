@@ -162,7 +162,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
         return Scaffold(
           appBar: AppBar(
             title: Text(
-              'Products',
+              'المنتجات',
               style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
             ),
             actions: [
@@ -213,7 +213,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'No products found.',
+                              'لا توجد منتجات.',
                               style: GoogleFonts.poppins(
                                 fontSize: 18,
                                 color: Colors.grey,
@@ -232,7 +232,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                                     _selectedSize = null;
                                   });
                                 },
-                                child: const Text('Clear Filters'),
+                                child: const Text('مسح التصفية'),
                               ),
                           ],
                         ),
@@ -318,7 +318,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                                   ),
                                   if (product.brand != null)
                                     Text(
-                                      'Brand: ${product.brand}',
+                                      'العلامة التجارية: ${product.brand}',
                                       style: GoogleFonts.poppins(
                                         fontSize: 12,
                                         color: Colors.grey[600],
@@ -326,7 +326,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                                     ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    '\$${product.price.toStringAsFixed(2)}  •  Qty: ${product.quantity}',
+                                    '\$${product.price.toStringAsFixed(2)}  •  الكمية: ${product.quantity}',
                                     style: GoogleFonts.poppins(
                                       color: theme.colorScheme.primary,
                                       fontWeight: FontWeight.w600,
@@ -367,7 +367,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
             backgroundColor: theme.colorScheme.primary,
             icon: const Icon(Icons.add),
             label: Text(
-              'Add Product',
+              'إضافة منتج',
               style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
             ),
           ),

@@ -56,7 +56,7 @@ class _ProductFilterDialogState extends State<ProductFilterDialog> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Filter Products', style: theme.textTheme.titleLarge),
+              Text('تصفية المنتجات', style: theme.textTheme.titleLarge),
               IconButton(
                 icon: const Icon(Icons.close),
                 onPressed: () => Navigator.pop(context),
@@ -66,7 +66,7 @@ class _ProductFilterDialogState extends State<ProductFilterDialog> {
           const SizedBox(height: 24),
 
           // Price Range
-          Text('Price Range', style: theme.textTheme.titleMedium),
+          Text('نطاق السعر', style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           RangeSlider(
             values: _priceRange,
@@ -94,7 +94,7 @@ class _ProductFilterDialogState extends State<ProductFilterDialog> {
 
           // Brand
           if (widget.availableBrands.isNotEmpty) ...[
-            Text('Brand', style: theme.textTheme.titleMedium),
+            Text('العلامة التجارية', style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -116,7 +116,7 @@ class _ProductFilterDialogState extends State<ProductFilterDialog> {
 
           // Color
           if (widget.availableColors.isNotEmpty) ...[
-            Text('Color', style: theme.textTheme.titleMedium),
+            Text('اللون', style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -138,7 +138,7 @@ class _ProductFilterDialogState extends State<ProductFilterDialog> {
 
           // Size
           if (widget.availableSizes.isNotEmpty) ...[
-            Text('Size', style: theme.textTheme.titleMedium),
+            Text('المقاس', style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -172,7 +172,7 @@ class _ProductFilterDialogState extends State<ProductFilterDialog> {
                       'size': null,
                     });
                   },
-                  child: const Text('Reset'),
+                  child: const Text('إعادة تعيين'),
                 ),
               ),
               const SizedBox(width: 16),
@@ -186,7 +186,7 @@ class _ProductFilterDialogState extends State<ProductFilterDialog> {
                       'size': _size,
                     });
                   },
-                  child: const Text('Apply Filters'),
+                  child: const Text('تطبيق التصفية'),
                 ),
               ),
             ],
